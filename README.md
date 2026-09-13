@@ -6,7 +6,7 @@ The public facade is `Digitea\\Licensing\\DigiteaLicensing`. The OpenAPI-generat
 
 ## Installation
 
-    composer require digitea/licensing:^1.2.1
+    composer require digitea/licensing:^1.2.3
 
 ## Quick start
 
@@ -86,7 +86,7 @@ Runtime calls use only product, license and installation identifiers. Temporary 
 
 Never embed a Developer API key, webhook secret or server credential in distributed PHP software. Never log a license key. Use HTTPS in production.
 
-The same four operations are available in every Runtime SDK:
+The same five operations are available in every Runtime SDK:
 
 - `activate()`
 - `validate()`

@@ -4,7 +4,7 @@
  * PHP version 7.4
  *
  * @category Class
- * @package  DigiteaLicensing
+ * @package  Digitea\Licensing
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -25,20 +25,20 @@
  * Do not edit the class manually.
  */
 
-namespace DigiteaLicensing;
+namespace Digitea\Licensing;
 
 use ArrayAccess;
 use DateTime;
 use GuzzleHttp\Psr7\Utils;
 use Psr\Http\Message\StreamInterface;
 use SplFileObject;
-use DigiteaLicensing\Model\ModelInterface;
+use Digitea\Licensing\Model\ModelInterface;
 
 /**
  * FormDataProcessor Class Doc Comment
  *
  * @category Class
- * @package  DigiteaLicensing
+ * @package  Digitea\Licensing
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

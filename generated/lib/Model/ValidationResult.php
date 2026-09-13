@@ -5,7 +5,7 @@
  * PHP version 8.1
  *
  * @category Class
- * @package  DigiteaLicensing
+ * @package  Digitea\Licensing
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,16 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace DigiteaLicensing\Model;
+namespace Digitea\Licensing\Model;
 
 use \ArrayAccess;
-use \DigiteaLicensing\ObjectSerializer;
+use \Digitea\Licensing\ObjectSerializer;
 
 /**
  * ValidationResult Class Doc Comment
  *
  * @category Class
- * @package  DigiteaLicensing
+ * @description Résultat d’une validation runtime réussie.
+ * @package  Digitea\Licensing
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>

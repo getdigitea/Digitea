@@ -5,7 +5,7 @@
  * PHP version 8.1
  *
  * @category Class
- * @package  DigiteaLicensing
+ * @package  Digitea\Licensing
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,16 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace DigiteaLicensing\Model;
+namespace Digitea\Licensing\Model;
 
 use \ArrayAccess;
-use \DigiteaLicensing\ObjectSerializer;
+use \Digitea\Licensing\ObjectSerializer;
 
 /**
  * Error Class Doc Comment
  *
  * @category Class
- * @package  DigiteaLicensing
+ * @description Toutes les erreurs v1 utilisent cette enveloppe. L’objet error est toujours présent et contient code et message.
+ * @package  Digitea\Licensing
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -57,7 +58,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
-        'error' => '\DigiteaLicensing\Model\ErrorError'
+        'error' => '\Digitea\Licensing\Model\ErrorError'
     ];
 
     /**
@@ -295,7 +296,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets error
      *
-     * @return \DigiteaLicensing\Model\ErrorError
+     * @return \Digitea\Licensing\Model\ErrorError
      */
     public function getError()
     {
@@ -305,7 +306,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets error
      *
-     * @param \DigiteaLicensing\Model\ErrorError $error error
+     * @param \Digitea\Licensing\Model\ErrorError $error error
      *
      * @return self
      */

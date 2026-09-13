@@ -5,7 +5,7 @@
  * PHP version 8.1
  *
  * @category Class
- * @package  DigiteaLicensing
+ * @package  Digitea\Licensing
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,16 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace DigiteaLicensing\Model;
+namespace Digitea\Licensing\Model;
 
 use \ArrayAccess;
-use \DigiteaLicensing\ObjectSerializer;
+use \Digitea\Licensing\ObjectSerializer;
 
 /**
  * ActivationResult Class Doc Comment
  *
  * @category Class
- * @package  DigiteaLicensing
+ * @description Résultat d’une activation réussie. Une activation déjà active pour la même instance renvoie idempotent&#x3D;true.
+ * @package  Digitea\Licensing
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -60,7 +61,7 @@ class ActivationResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'valid' => 'mixed',
         'status' => 'mixed',
         'expires_at' => '\DateTime',
-        'activation' => '\DigiteaLicensing\Model\ActivationResultActivation',
+        'activation' => '\Digitea\Licensing\Model\ActivationResultActivation',
         'active_activations' => 'int',
         'activation_limit' => 'int',
         'idempotent' => 'bool'
@@ -457,7 +458,7 @@ class ActivationResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets activation
      *
-     * @return \DigiteaLicensing\Model\ActivationResultActivation
+     * @return \Digitea\Licensing\Model\ActivationResultActivation
      */
     public function getActivation()
     {
@@ -467,7 +468,7 @@ class ActivationResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets activation
      *
-     * @param \DigiteaLicensing\Model\ActivationResultActivation $activation activation
+     * @param \Digitea\Licensing\Model\ActivationResultActivation $activation activation
      *
      * @return self
      */

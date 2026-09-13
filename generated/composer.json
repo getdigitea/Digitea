@@ -32,9 +32,9 @@
         "friendsofphp/php-cs-fixer": "^3.5"
     },
     "autoload": {
-        "psr-4": { "DigiteaLicensing\\" : "lib/" }
+        "psr-4": { "Digitea\\Licensing\\" : "lib/" }
     },
     "autoload-dev": {
-        "psr-4": { "DigiteaLicensing\\Test\\" : "test/" }
+        "psr-4": { "Digitea\\Licensing\\Test\\" : "test/" }
     }
 }

@@ -49,12 +49,12 @@ require_once(__DIR__ . '/vendor/autoload.php');
 
 
 
-$apiInstance = new DigiteaLicensing\Api\RuntimeApi(
+$apiInstance = new Digitea\Licensing\Api\RuntimeApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client()
 );
-$activate_input = {"licenseKey":"dgt_lic_lic_abcdefghijklmnopqrst_sssssssssssssssssssssssssssssssssssssssssss","productId":"prd_abc123","instanceId":"app-generated-stable-id","instanceName":"PC principal"}; // \DigiteaLicensing\Model\ActivateInput
+$activate_input = {"licenseKey":"dgt_lic_lic_abcdefghijklmnopqrst_sssssssssssssssssssssssssssssssssssssssssss","productId":"prd_abc123","instanceId":"app-generated-stable-id","instanceName":"PC principal"}; // \Digitea\Licensing\Model\ActivateInput
 
 try {
     $result = $apiInstance->activateLicense($activate_input);
@@ -74,6 +74,7 @@ Class | Method | HTTP request | Description
 *RuntimeApi* | [**activateLicense**](docs/Api/RuntimeApi.md#activatelicense) | **POST** /v1/licenses/activate | Activate one stable instance
 *RuntimeApi* | [**createRenewalSession**](docs/Api/RuntimeApi.md#createrenewalsession) | **POST** /v1/licenses/renewal-session | Create a limited-license renewal checkout session
 *RuntimeApi* | [**deactivateLicense**](docs/Api/RuntimeApi.md#deactivatelicense) | **POST** /v1/licenses/deactivate | Deactivate one instance
+*RuntimeApi* | [**getRenewalSessionStatus**](docs/Api/RuntimeApi.md#getrenewalsessionstatus) | **POST** /v1/licenses/renewal-session/status | Read a renewal session status
 *RuntimeApi* | [**validateLicense**](docs/Api/RuntimeApi.md#validatelicense) | **POST** /v1/licenses/validate | Validate an activated instance
 
 ## Models
@@ -85,7 +86,10 @@ Class | Method | HTTP request | Description
 - [Error](docs/Model/Error.md)
 - [ErrorError](docs/Model/ErrorError.md)
 - [LicensingErrorCode](docs/Model/LicensingErrorCode.md)
+- [RenewalSessionInput](docs/Model/RenewalSessionInput.md)
 - [RenewalSessionResult](docs/Model/RenewalSessionResult.md)
+- [RenewalStatusInput](docs/Model/RenewalStatusInput.md)
+- [RenewalStatusResult](docs/Model/RenewalStatusResult.md)
 - [RuntimeInput](docs/Model/RuntimeInput.md)
 - [ValidationResult](docs/Model/ValidationResult.md)
 

@@ -5,7 +5,7 @@
  * PHP version 8.1
  *
  * @category Class
- * @package  DigiteaLicensing
+ * @package  Digitea\Licensing
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,16 +26,16 @@
  * Do not edit the class manually.
  */
 
-namespace DigiteaLicensing\Model;
+namespace Digitea\Licensing\Model;
 
 use \ArrayAccess;
-use \DigiteaLicensing\ObjectSerializer;
+use \Digitea\Licensing\ObjectSerializer;
 
 /**
  * ActivationResultActivation Class Doc Comment
  *
  * @category Class
- * @package  DigiteaLicensing
+ * @package  Digitea\Licensing
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -315,7 +315,7 @@ class ActivationResultActivation implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets public_id
      *
-     * @param string $public_id public_id
+     * @param string $public_id Identifiant public de l’activation.
      *
      * @return self
      */
@@ -342,7 +342,7 @@ class ActivationResultActivation implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets activated_at
      *
-     * @param \DateTime $activated_at activated_at
+     * @param \DateTime $activated_at Date d’activation en UTC.
      *
      * @return self
      */

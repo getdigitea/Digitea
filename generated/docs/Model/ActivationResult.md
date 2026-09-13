@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **valid** | **mixed** |  |
 **status** | **mixed** |  |
 **expires_at** | **\DateTime** |  |
-**activation** | [**\DigiteaLicensing\Model\ActivationResultActivation**](ActivationResultActivation.md) |  |
+**activation** | [**\Digitea\Licensing\Model\ActivationResultActivation**](ActivationResultActivation.md) |  |
 **active_activations** | **int** |  |
 **activation_limit** | **int** |  |
 **idempotent** | **bool** |  |

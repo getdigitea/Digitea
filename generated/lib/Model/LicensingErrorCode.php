@@ -5,7 +5,7 @@
  * PHP version 8.1
  *
  * @category Class
- * @package  DigiteaLicensing
+ * @package  Digitea\Licensing
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,14 +26,14 @@
  * Do not edit the class manually.
  */
 
-namespace DigiteaLicensing\Model;
-use \DigiteaLicensing\ObjectSerializer;
+namespace Digitea\Licensing\Model;
+use \Digitea\Licensing\ObjectSerializer;
 
 /**
  * LicensingErrorCode Class Doc Comment
  *
  * @category Class
- * @package  DigiteaLicensing
+ * @package  Digitea\Licensing
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

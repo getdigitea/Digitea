@@ -6,7 +6,7 @@ The public facade is `Digitea\\Licensing\\DigiteaLicensing`. The OpenAPI-generat
 
 ## Installation
 
-    composer require digitea/licensing
+    composer require digitea/licensing:^1.1.1
 
 ## Quick start
 
@@ -50,6 +50,8 @@ The public facade is `Digitea\\Licensing\\DigiteaLicensing`. The OpenAPI-generat
     );
 
     open_in_browser($renewal->getCheckoutUrl());
+
+The PHP SDK accepts `returnUrl` as the fourth argument of `createRenewalSession` and exposes `getRenewalSessionStatus`.
 
 Reuse the same third argument, `idempotencyKey`, when retrying the same logical renewal operation. If omitted, the SDK generates a valid key and reuses it across HTTP retries.
 

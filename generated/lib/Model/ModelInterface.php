@@ -5,7 +5,7 @@
  * PHP version 8.1
  *
  * @category Class
- * @package  DigiteaLicensing\Model
+ * @package  Digitea\Licensing\Model
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,12 +26,12 @@
  * Do not edit the class manually.
  */
 
-namespace DigiteaLicensing\Model;
+namespace Digitea\Licensing\Model;
 
 /**
  * Interface abstracting model access.
  *
- * @package DigiteaLicensing\Model
+ * @package Digitea\Licensing\Model
  * @author  OpenAPI Generator team
  */
 interface ModelInterface

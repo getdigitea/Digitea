@@ -5,7 +5,7 @@
  * PHP version 8.1
  *
  * @category Class
- * @package  DigiteaLicensing
+ * @package  Digitea\Licensing
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,16 +26,17 @@
  * Do not edit the class manually.
  */
 
-namespace DigiteaLicensing\Model;
+namespace Digitea\Licensing\Model;
 
 use \ArrayAccess;
-use \DigiteaLicensing\ObjectSerializer;
+use \Digitea\Licensing\ObjectSerializer;
 
 /**
  * ErrorError Class Doc Comment
  *
  * @category Class
- * @package  DigiteaLicensing
+ * @description Erreur Digitea structurée.
+ * @package  Digitea\Licensing
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
@@ -57,7 +58,7 @@ class ErrorError implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
-        'code' => '\DigiteaLicensing\Model\LicensingErrorCode',
+        'code' => '\Digitea\Licensing\Model\LicensingErrorCode',
         'message' => 'string'
     ];
 
@@ -305,7 +306,7 @@ class ErrorError implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets code
      *
-     * @return \DigiteaLicensing\Model\LicensingErrorCode
+     * @return \Digitea\Licensing\Model\LicensingErrorCode
      */
     public function getCode()
     {
@@ -315,7 +316,7 @@ class ErrorError implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets code
      *
-     * @param \DigiteaLicensing\Model\LicensingErrorCode $code code
+     * @param \Digitea\Licensing\Model\LicensingErrorCode $code Code d’erreur métier stable, lié au statut HTTP.
      *
      * @return self
      */
@@ -342,7 +343,7 @@ class ErrorError implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets message
      *
-     * @param string $message message
+     * @param string $message Message lisible destiné au diagnostic ; ne pas utiliser ce texte comme identifiant programmatique.
      *
      * @return self
      */

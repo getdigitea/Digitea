@@ -4,7 +4,7 @@
  * PHP version 8.1
  *
  * @category Class
- * @package  DigiteaLicensing
+ * @package  Digitea\Licensing
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -25,7 +25,7 @@
  * Do not edit the class manually.
  */
 
-namespace DigiteaLicensing\Api;
+namespace Digitea\Licensing\Api;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
@@ -36,17 +36,17 @@ use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\RequestOptions;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use DigiteaLicensing\ApiException;
-use DigiteaLicensing\Configuration;
-use DigiteaLicensing\FormDataProcessor;
-use DigiteaLicensing\HeaderSelector;
-use DigiteaLicensing\ObjectSerializer;
+use Digitea\Licensing\ApiException;
+use Digitea\Licensing\Configuration;
+use Digitea\Licensing\FormDataProcessor;
+use Digitea\Licensing\HeaderSelector;
+use Digitea\Licensing\ObjectSerializer;
 
 /**
  * RuntimeApi Class Doc Comment
  *
  * @category Class
- * @package  DigiteaLicensing
+ * @package  Digitea\Licensing
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -81,6 +81,9 @@ class RuntimeApi
             'application/json',
         ],
         'deactivateLicense' => [
+            'application/json',
+        ],
+        'getRenewalSessionStatus' => [
             'application/json',
         ],
         'validateLicense' => [
@@ -139,12 +142,12 @@ class RuntimeApi
      *
      * Activate one stable instance
      *
-     * @param  \DigiteaLicensing\Model\ActivateInput $activate_input activate_input (required)
+     * @param  \Digitea\Licensing\Model\ActivateInput $activate_input activate_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['activateLicense'] to see the possible values for this operation
      *
-     * @throws \DigiteaLicensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \DigiteaLicensing\Model\ActivationResult|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error
+     * @return \Digitea\Licensing\Model\ActivationResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error
      */
     public function activateLicense($activate_input, string $contentType = self::contentTypes['activateLicense'][0])
     {
@@ -157,12 +160,12 @@ class RuntimeApi
      *
      * Activate one stable instance
      *
-     * @param  \DigiteaLicensing\Model\ActivateInput $activate_input (required)
+     * @param  \Digitea\Licensing\Model\ActivateInput $activate_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['activateLicense'] to see the possible values for this operation
      *
-     * @throws \DigiteaLicensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \DigiteaLicensing\Model\ActivationResult|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Digitea\Licensing\Model\ActivationResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function activateLicenseWithHttpInfo($activate_input, string $contentType = self::contentTypes['activateLicense'][0])
     {
@@ -194,73 +197,73 @@ class RuntimeApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\ActivationResult',
+                        '\Digitea\Licensing\Model\ActivationResult',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 405:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 410:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 426:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
@@ -282,7 +285,7 @@ class RuntimeApi
             }
 
             return $this->handleResponseWithDataType(
-                '\DigiteaLicensing\Model\ActivationResult',
+                '\Digitea\Licensing\Model\ActivationResult',
                 $request,
                 $response,
             );
@@ -291,7 +294,7 @@ class RuntimeApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\ActivationResult',
+                        '\Digitea\Licensing\Model\ActivationResult',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -299,7 +302,7 @@ class RuntimeApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -307,7 +310,7 @@ class RuntimeApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -315,7 +318,7 @@ class RuntimeApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -323,7 +326,7 @@ class RuntimeApi
                 case 405:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -331,7 +334,7 @@ class RuntimeApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -339,7 +342,7 @@ class RuntimeApi
                 case 410:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -347,7 +350,7 @@ class RuntimeApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -355,7 +358,7 @@ class RuntimeApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -363,7 +366,7 @@ class RuntimeApi
                 case 426:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -371,7 +374,7 @@ class RuntimeApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -379,7 +382,7 @@ class RuntimeApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -396,7 +399,7 @@ class RuntimeApi
      *
      * Activate one stable instance
      *
-     * @param  \DigiteaLicensing\Model\ActivateInput $activate_input (required)
+     * @param  \Digitea\Licensing\Model\ActivateInput $activate_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['activateLicense'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -417,7 +420,7 @@ class RuntimeApi
      *
      * Activate one stable instance
      *
-     * @param  \DigiteaLicensing\Model\ActivateInput $activate_input (required)
+     * @param  \Digitea\Licensing\Model\ActivateInput $activate_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['activateLicense'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -425,7 +428,7 @@ class RuntimeApi
      */
     public function activateLicenseAsyncWithHttpInfo($activate_input, string $contentType = self::contentTypes['activateLicense'][0])
     {
-        $returnType = '\DigiteaLicensing\Model\ActivationResult';
+        $returnType = '\Digitea\Licensing\Model\ActivationResult';
         $request = $this->activateLicenseRequest($activate_input, $contentType);
 
         return $this->client
@@ -467,7 +470,7 @@ class RuntimeApi
     /**
      * Create request for operation 'activateLicense'
      *
-     * @param  \DigiteaLicensing\Model\ActivateInput $activate_input (required)
+     * @param  \Digitea\Licensing\Model\ActivateInput $activate_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['activateLicense'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -569,16 +572,16 @@ class RuntimeApi
      * Create a limited-license renewal checkout session
      *
      * @param  string $idempotency_key Stable key for one logical renewal-session creation. Reuse the same value for retries. (required)
-     * @param  \DigiteaLicensing\Model\RuntimeInput $runtime_input runtime_input (required)
+     * @param  \Digitea\Licensing\Model\RenewalSessionInput $renewal_session_input renewal_session_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createRenewalSession'] to see the possible values for this operation
      *
-     * @throws \DigiteaLicensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \DigiteaLicensing\Model\RenewalSessionResult|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error
+     * @return \Digitea\Licensing\Model\RenewalSessionResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error
      */
-    public function createRenewalSession($idempotency_key, $runtime_input, string $contentType = self::contentTypes['createRenewalSession'][0])
+    public function createRenewalSession($idempotency_key, $renewal_session_input, string $contentType = self::contentTypes['createRenewalSession'][0])
     {
-        list($response) = $this->createRenewalSessionWithHttpInfo($idempotency_key, $runtime_input, $contentType);
+        list($response) = $this->createRenewalSessionWithHttpInfo($idempotency_key, $renewal_session_input, $contentType);
         return $response;
     }
 
@@ -588,16 +591,16 @@ class RuntimeApi
      * Create a limited-license renewal checkout session
      *
      * @param  string $idempotency_key Stable key for one logical renewal-session creation. Reuse the same value for retries. (required)
-     * @param  \DigiteaLicensing\Model\RuntimeInput $runtime_input (required)
+     * @param  \Digitea\Licensing\Model\RenewalSessionInput $renewal_session_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createRenewalSession'] to see the possible values for this operation
      *
-     * @throws \DigiteaLicensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \DigiteaLicensing\Model\RenewalSessionResult|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Digitea\Licensing\Model\RenewalSessionResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createRenewalSessionWithHttpInfo($idempotency_key, $runtime_input, string $contentType = self::contentTypes['createRenewalSession'][0])
+    public function createRenewalSessionWithHttpInfo($idempotency_key, $renewal_session_input, string $contentType = self::contentTypes['createRenewalSession'][0])
     {
-        $request = $this->createRenewalSessionRequest($idempotency_key, $runtime_input, $contentType);
+        $request = $this->createRenewalSessionRequest($idempotency_key, $renewal_session_input, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -625,55 +628,55 @@ class RuntimeApi
             switch($statusCode) {
                 case 201:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\RenewalSessionResult',
+                        '\Digitea\Licensing\Model\RenewalSessionResult',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 410:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
@@ -695,7 +698,7 @@ class RuntimeApi
             }
 
             return $this->handleResponseWithDataType(
-                '\DigiteaLicensing\Model\RenewalSessionResult',
+                '\Digitea\Licensing\Model\RenewalSessionResult',
                 $request,
                 $response,
             );
@@ -704,7 +707,7 @@ class RuntimeApi
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\RenewalSessionResult',
+                        '\Digitea\Licensing\Model\RenewalSessionResult',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -712,7 +715,7 @@ class RuntimeApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -720,7 +723,7 @@ class RuntimeApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -728,7 +731,7 @@ class RuntimeApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -736,7 +739,7 @@ class RuntimeApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -744,7 +747,7 @@ class RuntimeApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -752,7 +755,7 @@ class RuntimeApi
                 case 410:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -760,7 +763,7 @@ class RuntimeApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -768,7 +771,7 @@ class RuntimeApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -786,15 +789,15 @@ class RuntimeApi
      * Create a limited-license renewal checkout session
      *
      * @param  string $idempotency_key Stable key for one logical renewal-session creation. Reuse the same value for retries. (required)
-     * @param  \DigiteaLicensing\Model\RuntimeInput $runtime_input (required)
+     * @param  \Digitea\Licensing\Model\RenewalSessionInput $renewal_session_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createRenewalSession'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createRenewalSessionAsync($idempotency_key, $runtime_input, string $contentType = self::contentTypes['createRenewalSession'][0])
+    public function createRenewalSessionAsync($idempotency_key, $renewal_session_input, string $contentType = self::contentTypes['createRenewalSession'][0])
     {
-        return $this->createRenewalSessionAsyncWithHttpInfo($idempotency_key, $runtime_input, $contentType)
+        return $this->createRenewalSessionAsyncWithHttpInfo($idempotency_key, $renewal_session_input, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -808,16 +811,16 @@ class RuntimeApi
      * Create a limited-license renewal checkout session
      *
      * @param  string $idempotency_key Stable key for one logical renewal-session creation. Reuse the same value for retries. (required)
-     * @param  \DigiteaLicensing\Model\RuntimeInput $runtime_input (required)
+     * @param  \Digitea\Licensing\Model\RenewalSessionInput $renewal_session_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createRenewalSession'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createRenewalSessionAsyncWithHttpInfo($idempotency_key, $runtime_input, string $contentType = self::contentTypes['createRenewalSession'][0])
+    public function createRenewalSessionAsyncWithHttpInfo($idempotency_key, $renewal_session_input, string $contentType = self::contentTypes['createRenewalSession'][0])
     {
-        $returnType = '\DigiteaLicensing\Model\RenewalSessionResult';
-        $request = $this->createRenewalSessionRequest($idempotency_key, $runtime_input, $contentType);
+        $returnType = '\Digitea\Licensing\Model\RenewalSessionResult';
+        $request = $this->createRenewalSessionRequest($idempotency_key, $renewal_session_input, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -859,13 +862,13 @@ class RuntimeApi
      * Create request for operation 'createRenewalSession'
      *
      * @param  string $idempotency_key Stable key for one logical renewal-session creation. Reuse the same value for retries. (required)
-     * @param  \DigiteaLicensing\Model\RuntimeInput $runtime_input (required)
+     * @param  \Digitea\Licensing\Model\RenewalSessionInput $renewal_session_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createRenewalSession'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createRenewalSessionRequest($idempotency_key, $runtime_input, string $contentType = self::contentTypes['createRenewalSession'][0])
+    public function createRenewalSessionRequest($idempotency_key, $renewal_session_input, string $contentType = self::contentTypes['createRenewalSession'][0])
     {
 
         // verify the required parameter 'idempotency_key' is set
@@ -884,10 +887,10 @@ class RuntimeApi
             throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling RuntimeApi.createRenewalSession, must conform to the pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/.");
         }
         
-        // verify the required parameter 'runtime_input' is set
-        if ($runtime_input === null || (is_array($runtime_input) && count($runtime_input) === 0)) {
+        // verify the required parameter 'renewal_session_input' is set
+        if ($renewal_session_input === null || (is_array($renewal_session_input) && count($renewal_session_input) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $runtime_input when calling createRenewalSession'
+                'Missing the required parameter $renewal_session_input when calling createRenewalSession'
             );
         }
 
@@ -914,16 +917,16 @@ class RuntimeApi
         );
 
         // for model (json/xml)
-        if (isset($runtime_input)) {
+        if (isset($renewal_session_input)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
                 try {
-                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($runtime_input), JSON_THROW_ON_ERROR);
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($renewal_session_input), JSON_THROW_ON_ERROR);
                 } catch (\JsonException $e) {
                     throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
                 }
             } else {
-                $httpBody = $runtime_input;
+                $httpBody = $renewal_session_input;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -980,12 +983,12 @@ class RuntimeApi
      *
      * Deactivate one instance
      *
-     * @param  \DigiteaLicensing\Model\RuntimeInput $runtime_input runtime_input (required)
+     * @param  \Digitea\Licensing\Model\RuntimeInput $runtime_input runtime_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deactivateLicense'] to see the possible values for this operation
      *
-     * @throws \DigiteaLicensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \DigiteaLicensing\Model\DeactivationResult|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error
+     * @return \Digitea\Licensing\Model\DeactivationResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error
      */
     public function deactivateLicense($runtime_input, string $contentType = self::contentTypes['deactivateLicense'][0])
     {
@@ -998,12 +1001,12 @@ class RuntimeApi
      *
      * Deactivate one instance
      *
-     * @param  \DigiteaLicensing\Model\RuntimeInput $runtime_input (required)
+     * @param  \Digitea\Licensing\Model\RuntimeInput $runtime_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deactivateLicense'] to see the possible values for this operation
      *
-     * @throws \DigiteaLicensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \DigiteaLicensing\Model\DeactivationResult|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Digitea\Licensing\Model\DeactivationResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function deactivateLicenseWithHttpInfo($runtime_input, string $contentType = self::contentTypes['deactivateLicense'][0])
     {
@@ -1035,73 +1038,73 @@ class RuntimeApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\DeactivationResult',
+                        '\Digitea\Licensing\Model\DeactivationResult',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 405:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 410:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 426:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
@@ -1123,7 +1126,7 @@ class RuntimeApi
             }
 
             return $this->handleResponseWithDataType(
-                '\DigiteaLicensing\Model\DeactivationResult',
+                '\Digitea\Licensing\Model\DeactivationResult',
                 $request,
                 $response,
             );
@@ -1132,7 +1135,7 @@ class RuntimeApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\DeactivationResult',
+                        '\Digitea\Licensing\Model\DeactivationResult',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1140,7 +1143,7 @@ class RuntimeApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1148,7 +1151,7 @@ class RuntimeApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1156,7 +1159,7 @@ class RuntimeApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1164,7 +1167,7 @@ class RuntimeApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1172,7 +1175,7 @@ class RuntimeApi
                 case 405:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1180,7 +1183,7 @@ class RuntimeApi
                 case 410:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1188,7 +1191,7 @@ class RuntimeApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1196,7 +1199,7 @@ class RuntimeApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1204,7 +1207,7 @@ class RuntimeApi
                 case 426:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1212,7 +1215,7 @@ class RuntimeApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1220,7 +1223,7 @@ class RuntimeApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1237,7 +1240,7 @@ class RuntimeApi
      *
      * Deactivate one instance
      *
-     * @param  \DigiteaLicensing\Model\RuntimeInput $runtime_input (required)
+     * @param  \Digitea\Licensing\Model\RuntimeInput $runtime_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deactivateLicense'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1258,7 +1261,7 @@ class RuntimeApi
      *
      * Deactivate one instance
      *
-     * @param  \DigiteaLicensing\Model\RuntimeInput $runtime_input (required)
+     * @param  \Digitea\Licensing\Model\RuntimeInput $runtime_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deactivateLicense'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1266,7 +1269,7 @@ class RuntimeApi
      */
     public function deactivateLicenseAsyncWithHttpInfo($runtime_input, string $contentType = self::contentTypes['deactivateLicense'][0])
     {
-        $returnType = '\DigiteaLicensing\Model\DeactivationResult';
+        $returnType = '\Digitea\Licensing\Model\DeactivationResult';
         $request = $this->deactivateLicenseRequest($runtime_input, $contentType);
 
         return $this->client
@@ -1308,7 +1311,7 @@ class RuntimeApi
     /**
      * Create request for operation 'deactivateLicense'
      *
-     * @param  \DigiteaLicensing\Model\RuntimeInput $runtime_input (required)
+     * @param  \Digitea\Licensing\Model\RuntimeInput $runtime_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deactivateLicense'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1405,16 +1408,361 @@ class RuntimeApi
     }
 
     /**
+     * Operation getRenewalSessionStatus
+     *
+     * Read a renewal session status
+     *
+     * @param  \Digitea\Licensing\Model\RenewalStatusInput $renewal_status_input renewal_status_input (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getRenewalSessionStatus'] to see the possible values for this operation
+     *
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Digitea\Licensing\Model\RenewalStatusResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error
+     */
+    public function getRenewalSessionStatus($renewal_status_input, string $contentType = self::contentTypes['getRenewalSessionStatus'][0])
+    {
+        list($response) = $this->getRenewalSessionStatusWithHttpInfo($renewal_status_input, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getRenewalSessionStatusWithHttpInfo
+     *
+     * Read a renewal session status
+     *
+     * @param  \Digitea\Licensing\Model\RenewalStatusInput $renewal_status_input (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getRenewalSessionStatus'] to see the possible values for this operation
+     *
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Digitea\Licensing\Model\RenewalStatusResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getRenewalSessionStatusWithHttpInfo($renewal_status_input, string $contentType = self::contentTypes['getRenewalSessionStatus'][0])
+    {
+        $request = $this->getRenewalSessionStatusRequest($renewal_status_input, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Digitea\Licensing\Model\RenewalStatusResult',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Digitea\Licensing\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Digitea\Licensing\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Digitea\Licensing\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Digitea\Licensing\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\Digitea\Licensing\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Digitea\Licensing\Model\RenewalStatusResult',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Digitea\Licensing\Model\RenewalStatusResult',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Digitea\Licensing\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Digitea\Licensing\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Digitea\Licensing\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Digitea\Licensing\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Digitea\Licensing\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getRenewalSessionStatusAsync
+     *
+     * Read a renewal session status
+     *
+     * @param  \Digitea\Licensing\Model\RenewalStatusInput $renewal_status_input (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getRenewalSessionStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getRenewalSessionStatusAsync($renewal_status_input, string $contentType = self::contentTypes['getRenewalSessionStatus'][0])
+    {
+        return $this->getRenewalSessionStatusAsyncWithHttpInfo($renewal_status_input, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getRenewalSessionStatusAsyncWithHttpInfo
+     *
+     * Read a renewal session status
+     *
+     * @param  \Digitea\Licensing\Model\RenewalStatusInput $renewal_status_input (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getRenewalSessionStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getRenewalSessionStatusAsyncWithHttpInfo($renewal_status_input, string $contentType = self::contentTypes['getRenewalSessionStatus'][0])
+    {
+        $returnType = '\Digitea\Licensing\Model\RenewalStatusResult';
+        $request = $this->getRenewalSessionStatusRequest($renewal_status_input, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getRenewalSessionStatus'
+     *
+     * @param  \Digitea\Licensing\Model\RenewalStatusInput $renewal_status_input (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getRenewalSessionStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getRenewalSessionStatusRequest($renewal_status_input, string $contentType = self::contentTypes['getRenewalSessionStatus'][0])
+    {
+
+        // verify the required parameter 'renewal_status_input' is set
+        if ($renewal_status_input === null || (is_array($renewal_status_input) && count($renewal_status_input) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $renewal_status_input when calling getRenewalSessionStatus'
+            );
+        }
+
+
+        $resourcePath = '/v1/licenses/renewal-session/status';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($renewal_status_input)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($renewal_status_input), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $renewal_status_input;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation validateLicense
      *
      * Validate an activated instance
      *
-     * @param  \DigiteaLicensing\Model\RuntimeInput $runtime_input runtime_input (required)
+     * @param  \Digitea\Licensing\Model\RuntimeInput $runtime_input runtime_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateLicense'] to see the possible values for this operation
      *
-     * @throws \DigiteaLicensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \DigiteaLicensing\Model\ValidationResult|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error
+     * @return \Digitea\Licensing\Model\ValidationResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error
      */
     public function validateLicense($runtime_input, string $contentType = self::contentTypes['validateLicense'][0])
     {
@@ -1427,12 +1775,12 @@ class RuntimeApi
      *
      * Validate an activated instance
      *
-     * @param  \DigiteaLicensing\Model\RuntimeInput $runtime_input (required)
+     * @param  \Digitea\Licensing\Model\RuntimeInput $runtime_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateLicense'] to see the possible values for this operation
      *
-     * @throws \DigiteaLicensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \DigiteaLicensing\Model\ValidationResult|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error|\DigiteaLicensing\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Digitea\Licensing\Model\ValidationResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function validateLicenseWithHttpInfo($runtime_input, string $contentType = self::contentTypes['validateLicense'][0])
     {
@@ -1464,73 +1812,73 @@ class RuntimeApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\ValidationResult',
+                        '\Digitea\Licensing\Model\ValidationResult',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 405:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 410:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 426:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $request,
                         $response,
                     );
@@ -1552,7 +1900,7 @@ class RuntimeApi
             }
 
             return $this->handleResponseWithDataType(
-                '\DigiteaLicensing\Model\ValidationResult',
+                '\Digitea\Licensing\Model\ValidationResult',
                 $request,
                 $response,
             );
@@ -1561,7 +1909,7 @@ class RuntimeApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\ValidationResult',
+                        '\Digitea\Licensing\Model\ValidationResult',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1569,7 +1917,7 @@ class RuntimeApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1577,7 +1925,7 @@ class RuntimeApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1585,7 +1933,7 @@ class RuntimeApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1593,7 +1941,7 @@ class RuntimeApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1601,7 +1949,7 @@ class RuntimeApi
                 case 405:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1609,7 +1957,7 @@ class RuntimeApi
                 case 410:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1617,7 +1965,7 @@ class RuntimeApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1625,7 +1973,7 @@ class RuntimeApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1633,7 +1981,7 @@ class RuntimeApi
                 case 426:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1641,7 +1989,7 @@ class RuntimeApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1649,7 +1997,7 @@ class RuntimeApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\DigiteaLicensing\Model\Error',
+                        '\Digitea\Licensing\Model\Error',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1666,7 +2014,7 @@ class RuntimeApi
      *
      * Validate an activated instance
      *
-     * @param  \DigiteaLicensing\Model\RuntimeInput $runtime_input (required)
+     * @param  \Digitea\Licensing\Model\RuntimeInput $runtime_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateLicense'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1687,7 +2035,7 @@ class RuntimeApi
      *
      * Validate an activated instance
      *
-     * @param  \DigiteaLicensing\Model\RuntimeInput $runtime_input (required)
+     * @param  \Digitea\Licensing\Model\RuntimeInput $runtime_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateLicense'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1695,7 +2043,7 @@ class RuntimeApi
      */
     public function validateLicenseAsyncWithHttpInfo($runtime_input, string $contentType = self::contentTypes['validateLicense'][0])
     {
-        $returnType = '\DigiteaLicensing\Model\ValidationResult';
+        $returnType = '\Digitea\Licensing\Model\ValidationResult';
         $request = $this->validateLicenseRequest($runtime_input, $contentType);
 
         return $this->client
@@ -1737,7 +2085,7 @@ class RuntimeApi
     /**
      * Create request for operation 'validateLicense'
      *
-     * @param  \DigiteaLicensing\Model\RuntimeInput $runtime_input (required)
+     * @param  \Digitea\Licensing\Model\RuntimeInput $runtime_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateLicense'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

@@ -5,7 +5,7 @@ namespace Digitea\Licensing\Tests;
 
 use Digitea\Licensing\DigiteaLicensing;
 use DigiteaLicensing\Api\RuntimeApi;
-use DigiteaLicensing\Model\RuntimeInput;
+use DigiteaLicensing\Model\RenewalSessionInput;
 use PHPUnit\Framework\TestCase;
 
 final class DigiteaLicensingTest extends TestCase
@@ -15,7 +15,7 @@ final class DigiteaLicensingTest extends TestCase
         $api = $this->createMock(RuntimeApi::class);
         $api->expects(self::once())
             ->method('createRenewalSession')
-            ->with('renewal-123', self::isInstanceOf(RuntimeInput::class))
+            ->with('renewal-123', self::isInstanceOf(RenewalSessionInput::class))
             ->willReturn('session');
 
         $client = new DigiteaLicensing(

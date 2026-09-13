@@ -57,13 +57,34 @@ final class DigiteaLicensing
         return $this->call(fn() => $this->api->deactivateLicense($this->input($licenseKey, $instanceId)));
     }
 
-    public function createRenewalSession(string $licenseKey, ?string $instanceId = null, ?string $idempotencyKey = null): mixed
+    public function createRenewalSession(string $licenseKey, ?string $instanceId = null, ?string $idempotencyKey = null, ?string $returnUrl = null): mixed
     {
-        $key = $idempotencyKey ?? ('rnl_' . bin2hex(random_bytes(24)));
-        if (!preg_match('/^[A-Za-z0-9][A-Za-z0-9._:-]*$/', $key) || strlen($key) < 8 || strlen($key) > 128) {
-            throw new \InvalidArgumentException('idempotencyKey must match the Digitea contract');
+        $key = $idempotencyKey ?? ("rnl_" . bin2hex(random_bytes(24)));
+        if (!preg_match("/^[A-Za-z0-9][A-Za-z0-9._:-]*$/", $key) || strlen($key) < 8 || strlen($key) > 128) {
+            throw new \InvalidArgumentException("idempotencyKey must match the Digitea contract");
         }
-        return $this->call(fn() => $this->api->createRenewalSession($key, $this->input($licenseKey, $instanceId)));
+        return $this->call(fn() => $this->api->createRenewalSession($key, $this->renewalInput($licenseKey, $instanceId, $returnUrl)));
+    }
+
+    public function getRenewalSessionStatus(string $licenseKey, string $renewalSessionId, ?string $instanceId = null): mixed
+    {
+        $input = new RenewalStatusInput([
+            "license_key" => $licenseKey,
+            "product_id" => $this->productId,
+            "instance_id" => $instanceId ?? $this->instanceId,
+            "renewal_session_id" => $renewalSessionId,
+        ]);
+        return $this->call(fn() => $this->api->getRenewalSessionStatus($input));
+    }
+
+    private function renewalInput(string $licenseKey, ?string $instanceId, ?string $returnUrl): RenewalSessionInput
+    {
+        return new RenewalSessionInput([
+            "license_key" => $licenseKey,
+            "product_id" => $this->productId,
+            "instance_id" => $instanceId ?? $this->instanceId,
+            "return_url" => $returnUrl,
+        ]);
     }
 
     private function input(string $licenseKey, ?string $instanceId): RuntimeInput

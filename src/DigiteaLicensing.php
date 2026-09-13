@@ -23,6 +23,10 @@ final class DigiteaLicensing
         private readonly int $retries = 2,
         ?RuntimeApi $api = null,
     ) {
+        $parsedUrl = parse_url($baseUrl);
+        if ($parsedUrl === false || empty($parsedUrl['host']) || (($parsedUrl['scheme'] ?? '') !== 'https' && !(($parsedUrl['scheme'] ?? '') === 'http' && in_array($parsedUrl['host'] ?? '', ['localhost', '127.0.0.1', '::1'], true)))) {
+            throw new \InvalidArgumentException('baseUrl must use HTTPS (HTTP is allowed only for localhost)');
+        }
         if ($productId === '' || $timeout <= 0 || $retries < 0) {
             throw new \InvalidArgumentException('Invalid Digitea licensing options');
         }
@@ -32,7 +36,7 @@ final class DigiteaLicensing
             return;
         }
         $configuration = new Configuration();
-        $configuration->setHost(rtrim($baseUrl, '/'));
+        $configuration->setHost(rtrim($baseUrl, '/'))->setTimeout($timeout);
         $this->api = new RuntimeApi($configuration);
     }
 
@@ -110,10 +114,23 @@ final class DigiteaLicensing
                     $error = is_array($payload['error'] ?? null) ? $payload['error'] : [];
                     throw new DigiteaError((string) ($error['code'] ?? 'API_ERROR'), (string) ($error['message'] ?? $exception->getMessage()), $status, $error['details'] ?? null);
                 }
-                usleep((int) (200000 * (2 ** $attempt)));
+                usleep((int) ($this->retryAfter($exception, $attempt) * 1_000_000));
             }
         }
         throw new \LogicException('unreachable');
+    }
+
+    private function retryAfter(ApiException $exception, int $attempt): float
+    {
+        $headers = $exception->getResponseHeaders() ?? [];
+        foreach ($headers as $name => $values) {
+            if (strtolower((string) $name) !== 'retry-after') continue;
+            $value = is_array($values) ? ($values[0] ?? null) : $values;
+            if (is_numeric($value)) return min(60.0, max(0.0, (float) $value));
+            $timestamp = strtotime((string) $value);
+            if ($timestamp !== false) return min(60.0, max(0.0, $timestamp - microtime(true)));
+        }
+        return min(60.0, 0.2 * (2 ** $attempt));
     }
 
     private function loadInstanceId(?InstanceIdStore $store): string

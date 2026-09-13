@@ -43,7 +43,7 @@ use Digitea\Licensing\HeaderSelector;
 use Digitea\Licensing\ObjectSerializer;
 
 /**
- * RuntimeApi Class Doc Comment
+ * RuntimeApi Class Doc Commen
  *
  * @category Class
  * @package  Digitea\Licensing
@@ -92,7 +92,7 @@ class RuntimeApi
     ];
 
     /**
-     * @param ClientInterface $client
+     * @param ClientInterface $clien
      * @param Configuration   $config
      * @param HeaderSelector  $selector
      * @param int             $hostIndex (Optional) host index to select the list of hosts if defined in the OpenAPI spec
@@ -145,7 +145,7 @@ class RuntimeApi
      * @param  \Digitea\Licensing\Model\ActivateInput $activate_input activate_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['activateLicense'] to see the possible values for this operation
      *
-     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected forma
      * @throws \InvalidArgumentException
      * @return \Digitea\Licensing\Model\ActivationResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error
      */
@@ -163,7 +163,7 @@ class RuntimeApi
      * @param  \Digitea\Licensing\Model\ActivateInput $activate_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['activateLicense'] to see the possible values for this operation
      *
-     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected forma
      * @throws \InvalidArgumentException
      * @return array of \Digitea\Licensing\Model\ActivationResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
@@ -269,7 +269,7 @@ class RuntimeApi
                     );
             }
 
-            
+
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
@@ -388,7 +388,7 @@ class RuntimeApi
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
+
 
             throw $e;
         }
@@ -431,7 +431,7 @@ class RuntimeApi
         $returnType = '\Digitea\Licensing\Model\ActivationResult';
         $request = $this->activateLicenseRequest($activate_input, $contentType);
 
-        return $this->client
+        return $this->clien
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
                 function ($response) use ($returnType) {
@@ -474,12 +474,12 @@ class RuntimeApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['activateLicense'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
+     * @return \GuzzleHttp\Psr7\Reques
      */
     public function activateLicenseRequest($activate_input, string $contentType = self::contentTypes['activateLicense'][0])
     {
 
-        // verify the required parameter 'activate_input' is set
+        // verify the required parameter 'activate_input' is se
         if ($activate_input === null || (is_array($activate_input) && count($activate_input) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $activate_input when calling activateLicense'
@@ -501,7 +501,7 @@ class RuntimeApi
         $headers = $this->headerSelector->selectHeaders(
             ['application/json', ],
             $contentType,
-            $multipart
+            $multipar
         );
 
         // for model (json/xml)
@@ -575,7 +575,7 @@ class RuntimeApi
      * @param  \Digitea\Licensing\Model\RenewalSessionInput $renewal_session_input renewal_session_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createRenewalSession'] to see the possible values for this operation
      *
-     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected forma
      * @throws \InvalidArgumentException
      * @return \Digitea\Licensing\Model\RenewalSessionResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error
      */
@@ -594,7 +594,7 @@ class RuntimeApi
      * @param  \Digitea\Licensing\Model\RenewalSessionInput $renewal_session_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createRenewalSession'] to see the possible values for this operation
      *
-     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected forma
      * @throws \InvalidArgumentException
      * @return array of \Digitea\Licensing\Model\RenewalSessionResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
@@ -682,7 +682,7 @@ class RuntimeApi
                     );
             }
 
-            
+
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
@@ -777,7 +777,7 @@ class RuntimeApi
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
+
 
             throw $e;
         }
@@ -822,7 +822,7 @@ class RuntimeApi
         $returnType = '\Digitea\Licensing\Model\RenewalSessionResult';
         $request = $this->createRenewalSessionRequest($idempotency_key, $renewal_session_input, $contentType);
 
-        return $this->client
+        return $this->clien
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
                 function ($response) use ($returnType) {
@@ -866,12 +866,12 @@ class RuntimeApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createRenewalSession'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
+     * @return \GuzzleHttp\Psr7\Reques
      */
     public function createRenewalSessionRequest($idempotency_key, $renewal_session_input, string $contentType = self::contentTypes['createRenewalSession'][0])
     {
 
-        // verify the required parameter 'idempotency_key' is set
+        // verify the required parameter 'idempotency_key' is se
         if ($idempotency_key === null || (is_array($idempotency_key) && count($idempotency_key) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $idempotency_key when calling createRenewalSession'
@@ -886,8 +886,8 @@ class RuntimeApi
         if (!preg_match("/^[A-Za-z0-9][A-Za-z0-9._:-]*$/", $idempotency_key)) {
             throw new \InvalidArgumentException("invalid value for \"idempotency_key\" when calling RuntimeApi.createRenewalSession, must conform to the pattern /^[A-Za-z0-9][A-Za-z0-9._:-]*$/.");
         }
-        
-        // verify the required parameter 'renewal_session_input' is set
+
+        // verify the required parameter 'renewal_session_input' is se
         if ($renewal_session_input === null || (is_array($renewal_session_input) && count($renewal_session_input) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $renewal_session_input when calling createRenewalSession'
@@ -913,7 +913,7 @@ class RuntimeApi
         $headers = $this->headerSelector->selectHeaders(
             ['application/json', ],
             $contentType,
-            $multipart
+            $multipar
         );
 
         // for model (json/xml)
@@ -986,7 +986,7 @@ class RuntimeApi
      * @param  \Digitea\Licensing\Model\RuntimeInput $runtime_input runtime_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deactivateLicense'] to see the possible values for this operation
      *
-     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected forma
      * @throws \InvalidArgumentException
      * @return \Digitea\Licensing\Model\DeactivationResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error
      */
@@ -1004,7 +1004,7 @@ class RuntimeApi
      * @param  \Digitea\Licensing\Model\RuntimeInput $runtime_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deactivateLicense'] to see the possible values for this operation
      *
-     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected forma
      * @throws \InvalidArgumentException
      * @return array of \Digitea\Licensing\Model\DeactivationResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
@@ -1110,7 +1110,7 @@ class RuntimeApi
                     );
             }
 
-            
+
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
@@ -1229,7 +1229,7 @@ class RuntimeApi
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
+
 
             throw $e;
         }
@@ -1272,7 +1272,7 @@ class RuntimeApi
         $returnType = '\Digitea\Licensing\Model\DeactivationResult';
         $request = $this->deactivateLicenseRequest($runtime_input, $contentType);
 
-        return $this->client
+        return $this->clien
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
                 function ($response) use ($returnType) {
@@ -1315,12 +1315,12 @@ class RuntimeApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deactivateLicense'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
+     * @return \GuzzleHttp\Psr7\Reques
      */
     public function deactivateLicenseRequest($runtime_input, string $contentType = self::contentTypes['deactivateLicense'][0])
     {
 
-        // verify the required parameter 'runtime_input' is set
+        // verify the required parameter 'runtime_input' is se
         if ($runtime_input === null || (is_array($runtime_input) && count($runtime_input) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $runtime_input when calling deactivateLicense'
@@ -1342,7 +1342,7 @@ class RuntimeApi
         $headers = $this->headerSelector->selectHeaders(
             ['application/json', ],
             $contentType,
-            $multipart
+            $multipar
         );
 
         // for model (json/xml)
@@ -1415,7 +1415,7 @@ class RuntimeApi
      * @param  \Digitea\Licensing\Model\RenewalStatusInput $renewal_status_input renewal_status_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getRenewalSessionStatus'] to see the possible values for this operation
      *
-     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected forma
      * @throws \InvalidArgumentException
      * @return \Digitea\Licensing\Model\RenewalStatusResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error
      */
@@ -1433,7 +1433,7 @@ class RuntimeApi
      * @param  \Digitea\Licensing\Model\RenewalStatusInput $renewal_status_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getRenewalSessionStatus'] to see the possible values for this operation
      *
-     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected forma
      * @throws \InvalidArgumentException
      * @return array of \Digitea\Licensing\Model\RenewalStatusResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
@@ -1503,7 +1503,7 @@ class RuntimeApi
                     );
             }
 
-            
+
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
@@ -1574,7 +1574,7 @@ class RuntimeApi
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
+
 
             throw $e;
         }
@@ -1617,7 +1617,7 @@ class RuntimeApi
         $returnType = '\Digitea\Licensing\Model\RenewalStatusResult';
         $request = $this->getRenewalSessionStatusRequest($renewal_status_input, $contentType);
 
-        return $this->client
+        return $this->clien
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
                 function ($response) use ($returnType) {
@@ -1660,12 +1660,12 @@ class RuntimeApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getRenewalSessionStatus'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
+     * @return \GuzzleHttp\Psr7\Reques
      */
     public function getRenewalSessionStatusRequest($renewal_status_input, string $contentType = self::contentTypes['getRenewalSessionStatus'][0])
     {
 
-        // verify the required parameter 'renewal_status_input' is set
+        // verify the required parameter 'renewal_status_input' is se
         if ($renewal_status_input === null || (is_array($renewal_status_input) && count($renewal_status_input) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $renewal_status_input when calling getRenewalSessionStatus'
@@ -1687,7 +1687,7 @@ class RuntimeApi
         $headers = $this->headerSelector->selectHeaders(
             ['application/json', ],
             $contentType,
-            $multipart
+            $multipar
         );
 
         // for model (json/xml)
@@ -1760,7 +1760,7 @@ class RuntimeApi
      * @param  \Digitea\Licensing\Model\RuntimeInput $runtime_input runtime_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateLicense'] to see the possible values for this operation
      *
-     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected forma
      * @throws \InvalidArgumentException
      * @return \Digitea\Licensing\Model\ValidationResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error
      */
@@ -1778,7 +1778,7 @@ class RuntimeApi
      * @param  \Digitea\Licensing\Model\RuntimeInput $runtime_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateLicense'] to see the possible values for this operation
      *
-     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \Digitea\Licensing\ApiException on non-2xx response or if the response body is not in the expected forma
      * @throws \InvalidArgumentException
      * @return array of \Digitea\Licensing\Model\ValidationResult|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error|\Digitea\Licensing\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
@@ -1884,7 +1884,7 @@ class RuntimeApi
                     );
             }
 
-            
+
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
@@ -2003,7 +2003,7 @@ class RuntimeApi
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
+
 
             throw $e;
         }
@@ -2046,7 +2046,7 @@ class RuntimeApi
         $returnType = '\Digitea\Licensing\Model\ValidationResult';
         $request = $this->validateLicenseRequest($runtime_input, $contentType);
 
-        return $this->client
+        return $this->clien
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
                 function ($response) use ($returnType) {
@@ -2089,12 +2089,12 @@ class RuntimeApi
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['validateLicense'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
+     * @return \GuzzleHttp\Psr7\Reques
      */
     public function validateLicenseRequest($runtime_input, string $contentType = self::contentTypes['validateLicense'][0])
     {
 
-        // verify the required parameter 'runtime_input' is set
+        // verify the required parameter 'runtime_input' is se
         if ($runtime_input === null || (is_array($runtime_input) && count($runtime_input) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $runtime_input when calling validateLicense'
@@ -2116,7 +2116,7 @@ class RuntimeApi
         $headers = $this->headerSelector->selectHeaders(
             ['application/json', ],
             $contentType,
-            $multipart
+            $multipar
         );
 
         // for model (json/xml)
@@ -2190,6 +2190,8 @@ class RuntimeApi
     protected function createHttpClientOption()
     {
         $options = [];
+        $options[RequestOptions::TIMEOUT] = $this->config->getTimeout();
+        $options[RequestOptions::CONNECT_TIMEOUT] = $this->config->getTimeout();
         if ($this->config->getDebug()) {
             $options[RequestOptions::DEBUG] = fopen($this->config->getDebugFile(), 'a');
             if (!$options[RequestOptions::DEBUG]) {
@@ -2228,7 +2230,7 @@ class RuntimeApi
                         ),
                         $response->getStatusCode(),
                         $response->getHeaders(),
-                        $content
+                        $conten
                     );
                 }
             }

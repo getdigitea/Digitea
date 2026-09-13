@@ -96,6 +96,13 @@ class Configuration
     protected $host = 'https://api.getdigitea.com';
 
     /**
+     * Request timeout in seconds.
+     *
+     * @var float
+     */
+    protected $timeout = 10.0;
+
+    /**
      * User agent of the HTTP request, set to "OpenAPI-Generator/{version}/PHP" by default
      *
      * @var string
@@ -311,6 +318,22 @@ class Configuration
     public function getHost()
     {
         return $this->host;
+    }
+
+    /** Gets the request timeout in seconds. */
+    public function getTimeout(): float
+    {
+        return $this->timeout;
+    }
+
+    /** Sets the request timeout in seconds. */
+    public function setTimeout(float $timeout)
+    {
+        if ($timeout <= 0) {
+            throw new \InvalidArgumentException('Timeout must be positive.');
+        }
+        $this->timeout = $timeout;
+        return $this;
     }
 
     /**

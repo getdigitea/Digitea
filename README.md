@@ -94,4 +94,4 @@ The same four operations are available in every Runtime SDK:
 - `createRenewalSession()`
 - `getRenewalSessionStatus()`
 
-Repository: https://github.com/Juste-Nick/Digitea
+Repository: https://github.com/getdigitea/Digitea

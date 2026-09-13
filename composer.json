@@ -16,9 +16,9 @@
       "DigiteaLicensing\\": "generated/lib/"
     }
   },
-  "version": "1.2.1",
+  "version": "1.2.2",
   "license": "MIT",
-  "homepage": "https://github.com/Juste-Nick/Digitea",
+  "homepage": "https://github.com/getdigitea/Digitea",
   "keywords": [
     "digitea",
     "licensing",
@@ -27,8 +27,8 @@
     "runtime"
   ],
   "support": {
-    "issues": "https://github.com/Juste-Nick/Digitea/issues",
-    "source": "https://github.com/Juste-Nick/Digitea"
+    "issues": "https://github.com/getdigitea/Digitea/issues",
+    "source": "https://github.com/getdigitea/Digitea"
   },
   "require-dev": {
     "phpunit/phpunit": "^10.5"

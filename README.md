@@ -6,7 +6,7 @@ The public facade is `Digitea\\Licensing\\DigiteaLicensing`. The OpenAPI-generat
 
 ## Installation
 
-    composer require digitea/licensing:^1.1.1
+    composer require digitea/licensing:^1.2.1
 
 ## Quick start
 
@@ -45,11 +45,22 @@ The public facade is `Digitea\\Licensing\\DigiteaLicensing`. The OpenAPI-generat
 
     $renewal = $client->createRenewalSession(
         $licenseKey,
-        'stable-installation-id',
-        'renewal-operation-123'
+        "stable-installation-id",
+        "renewal-operation-123",
+        "https://software.example.com/license-renewal"
     );
 
     open_in_browser($renewal->getCheckoutUrl());
+
+    // Run after the browser returns; the redirect is not proof of payment.
+    $renewalStatus = $client->getRenewalSessionStatus(
+        $licenseKey,
+        $renewal->getRenewalSessionId(),
+        "stable-installation-id"
+    );
+    if ($renewalStatus->getStatus() === "PAID") {
+        $validation = $client->validate($licenseKey, "stable-installation-id");
+    }
 
 The PHP SDK accepts `returnUrl` as the fourth argument of `createRenewalSession` and exposes `getRenewalSessionStatus`.
 
@@ -81,5 +92,6 @@ The same four operations are available in every Runtime SDK:
 - `validate()`
 - `deactivate()`
 - `createRenewalSession()`
+- `getRenewalSessionStatus()`
 
 Repository: https://github.com/Juste-Nick/Digitea

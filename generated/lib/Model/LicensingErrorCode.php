@@ -73,6 +73,8 @@ class LicensingErrorCode
     public const RENEWAL_DISABLED = 'RENEWAL_DISABLED';
 
     public const RENEWAL_SESSION_EXPIRED = 'RENEWAL_SESSION_EXPIRED';
+    public const RENEWAL_IN_PROGRESS = 'RENEWAL_IN_PROGRESS';
+    public const LICENSE_TRANSITION_CONFLICT = 'LICENSE_TRANSITION_CONFLICT';
 
     /**
      * Gets allowable values of the enum
@@ -96,7 +98,9 @@ class LicensingErrorCode
             self::TEMPORARILY_UNAVAILABLE,
             self::LICENSE_NOT_RENEWABLE,
             self::RENEWAL_DISABLED,
-            self::RENEWAL_SESSION_EXPIRED
+            self::RENEWAL_SESSION_EXPIRED,
+            self::RENEWAL_IN_PROGRESS,
+            self::LICENSE_TRANSITION_CONFLICT
         ];
     }
 }

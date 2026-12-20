@@ -12,11 +12,12 @@
   },
   "autoload": {
     "psr-4": {
-      "Digitea\\Licensing\\": "src/",
-      "DigiteaLicensing\\": "generated/lib/"
+      "Digitea\\Licensing\\": [
+        "src/",
+        "generated/lib/"
+      ]
     }
   },
-  "version": "1.2.3",
   "license": "MIT",
   "homepage": "https://github.com/getdigitea/Digitea",
   "keywords": [
@@ -39,7 +40,7 @@
     }
   },
   "scripts": {
-    "test": "phpunit",
+    "test": "phpunit tests",
     "validate": "composer validate --strict"
   }
 }

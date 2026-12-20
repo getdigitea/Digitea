@@ -6,7 +6,7 @@ The public facade is `Digitea\\Licensing\\DigiteaLicensing`. The OpenAPI-generat
 
 ## Installation
 
-    composer require digitea/licensing:^1.2.3
+    composer require digitea/licensing:^1.2.4
 
 ## Quick start
 

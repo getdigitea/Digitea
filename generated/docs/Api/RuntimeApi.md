@@ -4,14 +4,13 @@ For installed customer software.
 
 All URIs are relative to https://api.getdigitea.com, except if the operation defines another base path.
 
-| Method | HTTP request | Description |
-| ------------- | ------------- | ------------- |
-| [**activateLicense()**](RuntimeApi.md#activateLicense) | **POST** /v1/licenses/activate | Activate one stable instance |
-| [**createRenewalSession()**](RuntimeApi.md#createRenewalSession) | **POST** /v1/licenses/renewal-session | Create a limited-license renewal checkout session |
-| [**deactivateLicense()**](RuntimeApi.md#deactivateLicense) | **POST** /v1/licenses/deactivate | Deactivate one instance |
-| [**getRenewalSessionStatus()**](RuntimeApi.md#getRenewalSessionStatus) | **POST** /v1/licenses/renewal-session/status | Read a renewal session status |
-| [**validateLicense()**](RuntimeApi.md#validateLicense) | **POST** /v1/licenses/validate | Validate an activated instance |
-
+| Method                                                                 | HTTP request                                 | Description                                       |
+| ---------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------- |
+| [**activateLicense()**](RuntimeApi.md#activateLicense)                 | **POST** /v1/licenses/activate               | Activate one stable instance                      |
+| [**createRenewalSession()**](RuntimeApi.md#createRenewalSession)       | **POST** /v1/licenses/renewal-session        | Create a limited-license renewal checkout session |
+| [**deactivateLicense()**](RuntimeApi.md#deactivateLicense)             | **POST** /v1/licenses/deactivate             | Deactivate one instance                           |
+| [**getRenewalSessionStatus()**](RuntimeApi.md#getRenewalSessionStatus) | **POST** /v1/licenses/renewal-session/status | Read a renewal session status                     |
+| [**validateLicense()**](RuntimeApi.md#validateLicense)                 | **POST** /v1/licenses/validate               | Validate an activated instance                    |
 
 ## `activateLicense()`
 
@@ -48,9 +47,9 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **activate_input** | [**\Digitea\Licensing\Model\ActivateInput**](../Model/ActivateInput.md)|  | |
+| Name               | Type                                                                    | Description | Notes |
+| ------------------ | ----------------------------------------------------------------------- | ----------- | ----- |
+| **activate_input** | [**\Digitea\Licensing\Model\ActivateInput**](../Model/ActivateInput.md) |             |       |
 
 ### Return type
 
@@ -105,10 +104,10 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **idempotency_key** | **string**| Stable key for one logical renewal-session creation. Reuse the same value for retries. | |
-| **renewal_session_input** | [**\Digitea\Licensing\Model\RenewalSessionInput**](../Model/RenewalSessionInput.md)|  | |
+| Name                      | Type                                                                                | Description                                                                            | Notes |
+| ------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ----- |
+| **idempotency_key**       | **string**                                                                          | Stable key for one logical renewal-session creation. Reuse the same value for retries. |       |
+| **renewal_session_input** | [**\Digitea\Licensing\Model\RenewalSessionInput**](../Model/RenewalSessionInput.md) |                                                                                        |       |
 
 ### Return type
 
@@ -162,9 +161,9 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **runtime_input** | [**\Digitea\Licensing\Model\RuntimeInput**](../Model/RuntimeInput.md)|  | |
+| Name              | Type                                                                  | Description | Notes |
+| ----------------- | --------------------------------------------------------------------- | ----------- | ----- |
+| **runtime_input** | [**\Digitea\Licensing\Model\RuntimeInput**](../Model/RuntimeInput.md) |             |       |
 
 ### Return type
 
@@ -218,9 +217,9 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **renewal_status_input** | [**\Digitea\Licensing\Model\RenewalStatusInput**](../Model/RenewalStatusInput.md)|  | |
+| Name                     | Type                                                                              | Description | Notes |
+| ------------------------ | --------------------------------------------------------------------------------- | ----------- | ----- |
+| **renewal_status_input** | [**\Digitea\Licensing\Model\RenewalStatusInput**](../Model/RenewalStatusInput.md) |             |       |
 
 ### Return type
 
@@ -274,9 +273,9 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **runtime_input** | [**\Digitea\Licensing\Model\RuntimeInput**](../Model/RuntimeInput.md)|  | |
+| Name              | Type                                                                  | Description | Notes |
+| ----------------- | --------------------------------------------------------------------- | ----------- | ----- |
+| **runtime_input** | [**\Digitea\Licensing\Model\RuntimeInput**](../Model/RuntimeInput.md) |             |       |
 
 ### Return type
 

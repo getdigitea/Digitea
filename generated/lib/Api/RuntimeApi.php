@@ -501,7 +501,7 @@ class RuntimeApi
         $headers = $this->headerSelector->selectHeaders(
             ['application/json', ],
             $contentType,
-            $multipar
+            $multipart
         );
 
         // for model (json/xml)
@@ -913,7 +913,7 @@ class RuntimeApi
         $headers = $this->headerSelector->selectHeaders(
             ['application/json', ],
             $contentType,
-            $multipar
+            $multipart
         );
 
         // for model (json/xml)
@@ -1342,7 +1342,7 @@ class RuntimeApi
         $headers = $this->headerSelector->selectHeaders(
             ['application/json', ],
             $contentType,
-            $multipar
+            $multipart
         );
 
         // for model (json/xml)
@@ -1687,7 +1687,7 @@ class RuntimeApi
         $headers = $this->headerSelector->selectHeaders(
             ['application/json', ],
             $contentType,
-            $multipar
+            $multipart
         );
 
         // for model (json/xml)
@@ -2116,7 +2116,7 @@ class RuntimeApi
         $headers = $this->headerSelector->selectHeaders(
             ['application/json', ],
             $contentType,
-            $multipar
+            $multipart
         );
 
         // for model (json/xml)
@@ -2230,7 +2230,7 @@ class RuntimeApi
                         ),
                         $response->getStatusCode(),
                         $response->getHeaders(),
-                        $conten
+                        $content
                     );
                 }
             }

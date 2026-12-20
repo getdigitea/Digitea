@@ -3,11 +3,13 @@ declare(strict_types=1);
 
 namespace Digitea\Licensing;
 
-use DigiteaLicensing\Api\RuntimeApi;
-use DigiteaLicensing\Configuration;
-use DigiteaLicensing\Model\ActivateInput;
-use DigiteaLicensing\Model\RuntimeInput;
-use DigiteaLicensing\ApiException;
+use Digitea\Licensing\Api\RuntimeApi;
+use Digitea\Licensing\Configuration;
+use Digitea\Licensing\Model\ActivateInput;
+use Digitea\Licensing\Model\RuntimeInput;
+use Digitea\Licensing\Model\RenewalSessionInput;
+use Digitea\Licensing\Model\RenewalStatusInput;
+use Digitea\Licensing\ApiException;
 
 final class DigiteaLicensing
 {
@@ -37,7 +39,7 @@ final class DigiteaLicensing
         }
         $configuration = new Configuration();
         $configuration->setHost(rtrim($baseUrl, '/'))->setTimeout($timeout);
-        $this->api = new RuntimeApi($configuration);
+        $this->api = new RuntimeApi(null, $configuration);
     }
 
     public function activate(string $licenseKey, ?string $instanceId = null, ?string $instanceName = null): mixed
@@ -108,13 +110,18 @@ final class DigiteaLicensing
                 return is_array($result) ? ($result[0] ?? $result) : $result;
             } catch (ApiException $exception) {
                 $status = $exception->getCode() ?: null;
-                if ($attempt >= $this->retries || !in_array($status, [408, 429, 500, 502, 503, 504], true)) {
+                if ($attempt >= $this->retries || !in_array($status, [null, 408, 429, 500, 502, 503, 504], true)) {
                     $body = method_exists($exception, 'getResponseBody') ? $exception->getResponseBody() : null;
                     $payload = is_string($body) ? json_decode($body, true) : null;
                     $error = is_array($payload['error'] ?? null) ? $payload['error'] : [];
-                    throw new DigiteaError((string) ($error['code'] ?? 'API_ERROR'), (string) ($error['message'] ?? $exception->getMessage()), $status, $error['details'] ?? null);
+                    throw new DigiteaError((string) ($error['code'] ?? ($status === null ? 'NETWORK_ERROR' : 'API_ERROR')), (string) ($error['message'] ?? 'Digitea licensing request failed'), $status, $error['details'] ?? null);
                 }
                 usleep((int) ($this->retryAfter($exception, $attempt) * 1_000_000));
+            } catch (\GuzzleHttp\Exception\GuzzleException $exception) {
+                if ($attempt >= $this->retries) {
+                    throw new DigiteaError('NETWORK_ERROR', 'Digitea licensing request failed', null);
+                }
+                usleep((int) (min(60.0, 0.2 * (2 ** $attempt)) * 1_000_000));
             }
         }
         throw new \LogicException('unreachable');
